@@ -1,0 +1,21 @@
+# Clojure
+.cpcache/
+.nrepl-port
+target/
+
+# ClojureScript
+.shadow-cljs/
+node_modules/
+package-lock.json
+
+# Database
+*.db
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
