@@ -1,0 +1,3 @@
+@echo off
+echo Iniciando frontend com Shadow-CLJS...
+npx shadow-cljs watch app

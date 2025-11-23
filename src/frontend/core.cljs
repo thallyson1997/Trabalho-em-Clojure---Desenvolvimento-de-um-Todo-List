@@ -32,7 +32,8 @@
 
 (defn toggle-todo! [id]
   (PUT (str api-url "/" id "/toggle")
-       {:format :json
+       {:headers {"Content-Type" "application/json"}
+        :format :json
         :response-format :json
         :keywords? true
         :handler (fn [_response]
@@ -59,14 +60,18 @@
     "Adicionar"]])
 
 (defn todo-item [todo]
-  [:div.todo-item {:key (:id todo)}
-   [:input {:type "checkbox"
-            :checked (:completed todo)
-            :on-change #(toggle-todo! (:id todo))}]
-   [:span {:class (when (:completed todo) "completed")}
-    (:text todo)]
-   [:button {:on-click #(delete-todo! (:id todo))}
-    "Deletar"]])
+  (let [todo-id (or (:id todo) (get todo "id"))
+        text-val (or (:text todo) (get todo "text") "SEM TEXTO")
+        completed-val (let [c (or (:completed todo) (get todo "completed"))]
+                        (boolean c))]
+    [:div.todo-item {:key todo-id}
+     [:input {:type "checkbox"
+              :checked completed-val
+              :on-change #(toggle-todo! todo-id)}]
+     [:span {:class (when completed-val "completed")}
+      text-val]
+     [:button {:on-click #(delete-todo! todo-id)}
+      "Deletar"]]))
 
 (defn todo-list []
   [:div.todo-list

@@ -1,0 +1,3 @@
+@echo off
+echo Iniciando backend no WSL...
+wsl bash /mnt/c/Users/thall/Documents/GitHub/Projeto/start-backend.sh

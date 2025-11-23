@@ -4,7 +4,8 @@
             [ring.middleware.json :refer [wrap-json-response wrap-json-body]]
             [ring.middleware.cors :refer [wrap-cors]]
             [next.jdbc :as jdbc]
-            [next.jdbc.sql :as sql]))
+            [next.jdbc.sql :as sql]
+            [next.jdbc.result-set :as rs]))
 
 ;; Database configuration
 (def db-spec {:dbtype "sqlite" :dbname "todos.db"})
@@ -17,10 +18,13 @@
        completed INTEGER DEFAULT 0)"]))
 
 (defn get-todos [_request]
-  (let [todos (sql/query db-spec ["SELECT * FROM todos"])]
+  (let [todos (sql/query db-spec ["SELECT * FROM todos"] 
+                         {:builder-fn rs/as-unqualified-lower-maps})]
     {:status 200
      :body (mapv (fn [todo]
-                   (assoc todo :completed (= 1 (:completed todo))))
+                   {:id (:id todo)
+                    :text (:text todo)
+                    :completed (= 1 (:completed todo))})
                  todos)}))
 
 (defn create-todo [request]
@@ -35,7 +39,7 @@
 
 (defn toggle-todo [request]
   (let [id (Integer/parseInt (get-in request [:path-params :id]))
-        existing (sql/get-by-id db-spec :todos id)]
+        existing (sql/get-by-id db-spec :todos id {:builder-fn rs/as-unqualified-lower-maps})]
     (if existing
       (let [new-completed (if (= 1 (:completed existing)) 0 1)]
         (sql/update! db-spec :todos {:completed new-completed} {:id id})
@@ -48,7 +52,7 @@
 
 (defn delete-todo [request]
   (let [id (Integer/parseInt (get-in request [:path-params :id]))
-        existing (sql/get-by-id db-spec :todos id)]
+        existing (sql/get-by-id db-spec :todos id {:builder-fn rs/as-unqualified-lower-maps})]
     (if existing
       (do
         (sql/delete! db-spec :todos {:id id})

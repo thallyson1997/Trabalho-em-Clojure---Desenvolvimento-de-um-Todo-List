@@ -2,11 +2,13 @@
 .cpcache/
 .nrepl-port
 target/
+.clj-kondo/.cache/
 
 # ClojureScript
 .shadow-cljs/
 node_modules/
 package-lock.json
+public/js/
 
 # Database
 *.db
@@ -19,3 +21,6 @@ package-lock.json
 # OS
 .DS_Store
 Thumbs.db
+
+# Scripts auxiliares temporários
+install-clojure.bat
