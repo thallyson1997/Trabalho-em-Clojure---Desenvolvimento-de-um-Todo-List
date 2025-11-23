@@ -1,6 +1,8 @@
 # Todo List - Clojure/ClojureScript
 
-**Aluno:** [Seu Nome Completo Aqui]
+**Aluno:** Thallyson Gabriel Martins Correia Fontenele
+
+**Matricula:** 2022024639
 
 **Disciplina:** Paradigmas de Linguagens de Programação
 
@@ -198,7 +200,3 @@ Este projeto proporcionou experiência prática com:
 Este projeto foi desenvolvido para fins educacionais como parte da disciplina de Paradigmas de Linguagens de Programação.
 
 ---
-
-**Data de Entrega:** 24/11/2025
-
-**Valor:** 7,5 pontos
